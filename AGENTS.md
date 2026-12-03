@@ -14,6 +14,8 @@ Read docs/PRD.md and docs/architecture.md before changing code. Plan first; wait
 - Anything that changes data for a user needs their approval and an audit entry.
 
 ## Quality
+- Do not invent facts, test results, or user research findings; clearly label unverified information as assumptions.
+
 Before saying a task is done, run and report real results:
 ruff check . && ruff format --check . && mypy && python -m pytest && python -m scripts.evaluate && python -m scripts.trace_matrix
 
