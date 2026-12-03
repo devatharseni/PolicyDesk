@@ -6,18 +6,18 @@ In: cited answers from policy documents, access control by organisation and depa
 Out for version 1: single sign-on, file upload of PDF or Word, voice, chat history, mobile app, answers about individual salary or leave balance.
 
 ## Main user story
-As an employee, I ask a policy question and get a short answer with its source, so that I can act without waiting for a person.
+As a signed-in employee, I want to ask a company policy question in plain language and receive a short answer with its document source, so that I can follow the right rule quickly without waiting for helpdesk staff.
 
-Acceptance: Given a signed-in employee, when the answer is in a document they may read, then the reply shows the answer, the document title and the section. When it is not, the reply says so and offers a ticket.
+Acceptance: Given a signed-in employee, when a readable policy document answers their question, the reply gives a short answer citing the document title and section. When no readable document answers the question, the reply states that it was not found and offers to draft a support ticket for confirmation.
 
 ## Functional requirements
 | ID | The system must | Priority | Proof |
 | --- | --- | --- | --- |
 | FR-01 | Let a user sign in; show one error for every failed sign-in; end sessions after 30 minutes | Must | Test |
-| FR-02 | Show a user only general documents and their department's documents (administrators: whole organisation) | Must | Test |
+| FR-02 | Reject unauthenticated or unauthorised users, isolate access by organisation, and allow users to view or search only general documents and their own department's documents (administrators: all departments in their own organisation only) | Must | Test |
 | FR-03 | Answer a question with citations to document and section | Must | Test |
 | FR-04 | Say "not found" without calling the model when no document is relevant | Must | Test |
-| FR-05 | Draft a ticket and create it only after the user confirms, once only | Must | Test |
+| FR-05 | Draft a ticket first, create it only after explicit confirmation by the same user who requested the draft, and prevent duplicate ticket creation if confirmation is repeated | Must | Test |
 | FR-06 | Route each ticket to a queue; send unclear ones to a person | Should | Test |
 | FR-07 | Let an administrator add or update documents; saving unchanged text does nothing | Must | Test |
 | FR-08 | Let a user rate their own answers | Should | Test |
